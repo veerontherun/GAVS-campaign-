@@ -1,0 +1,1285 @@
+DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Think Before You Click — The GAVS Campaign</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+ --black: #0a0a0a;
+ --offblack: #111318;
+ --card: #161b26;
+ --border: #252d40;
+ --yellow: #FFD000;
+ --amber: #FF8C00;
+ --red: #FF3B3B;
+ --teal: #00D4C8;
+ --white: #F4F0E8;
+ --muted: #6B7280;
+ --font-display: 'Bebas Neue', sans-serif;
+ --font-body: 'DM Sans', sans-serif;
+ --font-mono: 'DM Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+ font-family: var(--font-body);
+ background: var(--black);
+ color: var(--white);
+ overflow-x: hidden;
+ cursor: default;
+}
+
+/* ─── HALFTONE BG PATTERN ─── */
+body::before {
+ content: '';
+ position: fixed;
+ inset: 0;
+ background-image: radial-gradient(circle, rgba(255,208,0,0.06) 1px, transparent 1px);
+ background-size: 32px 32px;
+ pointer-events: none;
+ z-index: 0;
+}
+
+/* ─── TICKER ─── */
+.ticker-wrap {
+ position: relative;
+ z-index: 50;
+ background: var(--yellow);
+ color: var(--black);
+ overflow: hidden;
+ white-space: nowrap;
+ padding: 10px 0;
+ border-bottom: 2px solid var(--black);
+}
+
+.ticker-inner {
+ display: inline-block;
+ animation: ticker 22s linear infinite;
+ font-family: var(--font-mono);
+ font-size: 0.8rem;
+ font-weight: 500;
+ letter-spacing: 0.05em;
+}
+
+@keyframes ticker {
+ from { transform: translateX(0); }
+ to { transform: translateX(-50%); }
+}
+
+/* ─── NAV ─── */
+nav {
+ position: sticky;
+ top: 0;
+ z-index: 100;
+ background: rgba(10,10,10,0.92);
+ backdrop-filter: blur(16px);
+ border-bottom: 1px solid var(--border);
+ padding: 0 48px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ height: 64px;
+}
+
+.nav-brand {
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ text-decoration: none;
+}
+
+.nav-logo-mark {
+ width: 36px;
+ height: 36px;
+ background: var(--yellow);
+ border-radius: 8px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 1.1rem;
+ flex-shrink: 0;
+}
+
+.nav-brand-name {
+ font-family: var(--font-display);
+ font-size: 1.4rem;
+ letter-spacing: 0.08em;
+ color: var(--white);
+}
+
+.nav-links {
+ display: flex;
+ gap: 4px;
+ list-style: none;
+}
+
+.nav-links a {
+ color: var(--muted);
+ text-decoration: none;
+ font-size: 0.85rem;
+ font-weight: 500;
+ padding: 8px 14px;
+ border-radius: 8px;
+ transition: all 0.2s;
+ letter-spacing: 0.02em;
+}
+
+.nav-links a:hover {
+ color: var(--yellow);
+ background: rgba(255,208,0,0.08);
+}
+
+/* ─── HERO ─── */
+#hero {
+ position: relative;
+ min-height: 100vh;
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ padding: 80px 48px;
+ overflow: hidden;
+}
+
+.hero-bg-text {
+ position: absolute;
+ top: 50%;
+ left: 50%;
+ transform: translate(-50%, -50%);
+ font-family: var(--font-display);
+ font-size: clamp(120px, 20vw, 260px);
+ letter-spacing: -0.02em;
+ color: rgba(255,208,0,0.04);
+ white-space: nowrap;
+ pointer-events: none;
+ user-select: none;
+ line-height: 1;
+}
+
+.hero-eyebrow {
+ display: inline-flex;
+ align-items: center;
+ gap: 8px;
+ font-family: var(--font-mono);
+ font-size: 0.78rem;
+ letter-spacing: 0.15em;
+ text-transform: uppercase;
+ color: var(--yellow);
+ margin-bottom: 28px;
+ animation: fadeUp 0.7s ease both;
+}
+
+.hero-eyebrow::before {
+ content: '';
+ width: 32px;
+ height: 2px;
+ background: var(--yellow);
+ flex-shrink: 0;
+}
+
+h1.hero-title {
+ font-family: var(--font-display);
+ font-size: clamp(5rem, 12vw, 11rem);
+ line-height: 0.92;
+ letter-spacing: 0.02em;
+ color: var(--white);
+ margin-bottom: 36px;
+ max-width: 900px;
+ animation: fadeUp 0.7s ease both 0.1s;
+}
+
+h1.hero-title em {
+ font-style: normal;
+ color: var(--yellow);
+ -webkit-text-stroke: 0px;
+ position: relative;
+}
+
+h1.hero-title .outline {
+ -webkit-text-stroke: 2px var(--white);
+ color: transparent;
+}
+
+.hero-sub {
+ font-size: 1.15rem;
+ color: #8B929E;
+ max-width: 520px;
+ line-height: 1.7;
+ margin-bottom: 48px;
+ animation: fadeUp 0.7s ease both 0.2s;
+}
+
+.hero-cta-row {
+ display: flex;
+ gap: 16px;
+ flex-wrap: wrap;
+ animation: fadeUp 0.7s ease both 0.3s;
+}
+
+.btn-primary {
+ display: inline-flex;
+ align-items: center;
+ gap: 10px;
+ background: var(--yellow);
+ color: var(--black);
+ font-family: var(--font-body);
+ font-weight: 700;
+ font-size: 0.95rem;
+ padding: 14px 28px;
+ border-radius: 10px;
+ text-decoration: none;
+ letter-spacing: 0.02em;
+ transition: all 0.2s;
+ border: 2px solid transparent;
+}
+
+.btn-primary:hover {
+ background: #ffe84d;
+ transform: translateY(-2px);
+ box-shadow: 0 8px 32px rgba(255,208,0,0.3);
+}
+
+.btn-outline {
+ display: inline-flex;
+ align-items: center;
+ gap: 10px;
+ background: transparent;
+ color: var(--white);
+ font-weight: 600;
+ font-size: 0.95rem;
+ padding: 14px 28px;
+ border-radius: 10px;
+ border: 2px solid var(--border);
+ text-decoration: none;
+ transition: all 0.2s;
+}
+
+.btn-outline:hover {
+ border-color: var(--white);
+ background: rgba(255,255,255,0.05);
+}
+
+/* scrolling indicator */
+.scroll-hint {
+ position: absolute;
+ bottom: 40px;
+ left: 48px;
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ color: var(--muted);
+ font-size: 0.78rem;
+ font-family: var(--font-mono);
+ letter-spacing: 0.1em;
+ animation: fadeUp 1s ease both 0.6s;
+}
+
+.scroll-dot {
+ width: 8px;
+ height: 8px;
+ border-radius: 50%;
+ background: var(--yellow);
+ animation: pulse 2s ease infinite;
+}
+
+@keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.4; transform:scale(1.4); } }
+
+/* stat strip */
+.stat-strip {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ position: absolute;
+ right: 48px;
+ bottom: 48px;
+ gap: 1px;
+ background: var(--border);
+ border: 1px solid var(--border);
+ border-radius: 16px;
+ overflow: hidden;
+ width: 360px;
+ animation: fadeUp 0.7s ease both 0.4s;
+}
+
+.stat-item {
+ background: var(--offblack);
+ padding: 20px 16px;
+ text-align: center;
+}
+
+.stat-number {
+ font-family: var(--font-display);
+ font-size: 2.2rem;
+ letter-spacing: 0.02em;
+ line-height: 1;
+ margin-bottom: 4px;
+}
+
+.stat-label {
+ font-size: 0.72rem;
+ color: var(--muted);
+ font-family: var(--font-mono);
+ letter-spacing: 0.08em;
+ text-transform: uppercase;
+}
+
+@keyframes fadeUp {
+ from { opacity:0; transform:translateY(24px); }
+ to { opacity:1; transform:translateY(0); }
+}
+
+/* ─── SECTION BASE ─── */
+.section {
+ max-width: 1100px;
+ margin: 0 auto;
+ padding: 100px 48px;
+ position: relative;
+ z-index: 1;
+}
+
+.section-label {
+ display: inline-flex;
+ align-items: center;
+ gap: 8px;
+ font-family: var(--font-mono);
+ font-size: 0.75rem;
+ color: var(--muted);
+ letter-spacing: 0.15em;
+ text-transform: uppercase;
+ margin-bottom: 20px;
+}
+
+.section-label span {
+ color: var(--yellow);
+ font-weight: 700;
+}
+
+h2.section-title {
+ font-family: var(--font-display);
+ font-size: clamp(2.8rem, 5vw, 4.5rem);
+ letter-spacing: 0.03em;
+ line-height: 0.95;
+ margin-bottom: 48px;
+}
+
+h2.section-title .accent { color: var(--yellow); }
+
+/* ─── PROBLEM ─── */
+#problem { background: none; }
+
+.problem-layout {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 48px;
+ align-items: center;
+}
+
+.problem-visual {
+ position: relative;
+ height: 420px;
+}
+
+.screen-mockup {
+ position: absolute;
+ inset: 0;
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: 20px;
+ overflow: hidden;
+ display: flex;
+ flex-direction: column;
+}
+
+.screen-bar {
+ background: var(--offblack);
+ border-bottom: 1px solid var(--border);
+ padding: 14px 20px;
+ display: flex;
+ align-items: center;
+ gap: 8px;
+}
+
+.screen-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+.screen-content { flex: 1; padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.fake-ad {
+ background: linear-gradient(135deg, var(--card), var(--offblack));
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 14px;
+ position: relative;
+ overflow: hidden;
+ animation: adGlow 3s ease-in-out infinite;
+}
+
+@keyframes adGlow {
+ 0%,100% { box-shadow: 0 0 0 rgba(255,59,59,0); }
+ 50% { box-shadow: 0 0 16px rgba(255,59,59,0.2); }
+}
+
+.fake-ad::before {
+ content: 'AD';
+ position: absolute;
+ top: 8px; right: 8px;
+ background: rgba(255,59,59,0.15);
+ color: var(--red);
+ font-family: var(--font-mono);
+ font-size: 0.6rem;
+ padding: 2px 6px;
+ border-radius: 4px;
+ border: 1px solid rgba(255,59,59,0.3);
+}
+
+.fake-ad-icon { font-size: 1.6rem; margin-bottom: 8px; display: block; }
+.fake-ad-title { font-size: 0.72rem; font-weight: 700; margin-bottom: 4px; }
+.fake-ad-sub { font-size: 0.65rem; color: var(--muted); }
+
+.ad-overlay {
+ position: absolute;
+ bottom: -1px; left: -1px; right: -1px;
+ background: linear-gradient(transparent, rgba(255,59,59,0.08));
+ height: 60%;
+ pointer-events: none;
+ border-radius: 0 0 20px 20px;
+}
+
+.problem-points { display: flex; flex-direction: column; gap: 20px; }
+
+.problem-point {
+ display: flex;
+ gap: 16px;
+ align-items: flex-start;
+ padding: 20px;
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ transition: all 0.25s;
+}
+
+.problem-point:hover {
+ border-color: var(--yellow);
+ transform: translateX(6px);
+}
+
+.pp-icon {
+ width: 44px;
+ height: 44px;
+ border-radius: 10px;
+ background: rgba(255,208,0,0.1);
+ border: 1px solid rgba(255,208,0,0.2);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 1.3rem;
+ flex-shrink: 0;
+}
+
+.pp-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+.pp-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+
+/* ─── FACTS ─── */
+#facts { position: relative; overflow: hidden; }
+
+.facts-bg {
+ position: absolute;
+ inset: 0;
+ background: linear-gradient(135deg, rgba(255,208,0,0.04) 0%, rgba(0,212,200,0.04) 100%);
+ border-top: 1px solid var(--border);
+ border-bottom: 1px solid var(--border);
+ z-index: 0;
+}
+
+.facts-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 24px;
+ position: relative;
+ z-index: 1;
+}
+
+.fact-card {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: 20px;
+ padding: 36px 28px;
+ position: relative;
+ overflow: hidden;
+ transition: all 0.3s;
+}
+
+.fact-card::before {
+ content: '';
+ position: absolute;
+ top: 0; left: 0; right: 0;
+ height: 3px;
+ transition: opacity 0.3s;
+ opacity: 0;
+}
+
+.fact-card:nth-child(1)::before { background: var(--yellow); }
+.fact-card:nth-child(2)::before { background: var(--red); }
+.fact-card:nth-child(3)::before { background: var(--teal); }
+
+.fact-card:hover { border-color: rgba(255,208,0,0.3); transform: translateY(-4px); }
+.fact-card:hover::before { opacity: 1; }
+
+.fact-number {
+ font-family: var(--font-display);
+ font-size: 4rem;
+ line-height: 1;
+ margin-bottom: 12px;
+ letter-spacing: 0.02em;
+}
+
+.fact-card:nth-child(1) .fact-number { color: var(--yellow); }
+.fact-card:nth-child(2) .fact-number { color: var(--red); }
+.fact-card:nth-child(3) .fact-number { color: var(--teal); }
+
+.fact-text {
+ font-size: 1rem;
+ line-height: 1.6;
+ color: #C0C8D8;
+}
+
+.fact-source {
+ margin-top: 16px;
+ font-family: var(--font-mono);
+ font-size: 0.7rem;
+ color: var(--muted);
+ letter-spacing: 0.05em;
+}
+
+/* ─── SPOT AN AD ─── */
+.checklist-layout {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 60px;
+ align-items: center;
+}
+
+.checklist { display: flex; flex-direction: column; gap: 12px; }
+
+.check-item {
+ display: flex;
+ align-items: center;
+ gap: 16px;
+ padding: 18px 20px;
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ font-size: 0.95rem;
+ font-weight: 500;
+ cursor: default;
+ transition: all 0.25s;
+ position: relative;
+ overflow: hidden;
+}
+
+.check-item::after {
+ content: '';
+ position: absolute;
+ left: 0; top: 0; bottom: 0;
+ width: 0;
+ background: rgba(255,208,0,0.06);
+ transition: width 0.4s ease;
+}
+
+.check-item:hover { border-color: rgba(255,208,0,0.4); }
+.check-item:hover::after { width: 100%; }
+
+.check-box {
+ width: 28px;
+ height: 28px;
+ border-radius: 8px;
+ border: 2px solid var(--yellow);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ flex-shrink: 0;
+ color: var(--yellow);
+ font-size: 0.9rem;
+ transition: all 0.2s;
+}
+
+.check-item:hover .check-box {
+ background: var(--yellow);
+ color: var(--black);
+}
+
+.spot-visual {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: 20px;
+ padding: 32px;
+}
+
+.spot-visual h3 {
+ font-family: var(--font-display);
+ font-size: 1.6rem;
+ letter-spacing: 0.05em;
+ margin-bottom: 24px;
+ color: var(--yellow);
+}
+
+.warning-list { display: flex; flex-direction: column; gap: 16px; }
+
+.warning-item {
+ display: flex;
+ align-items: flex-start;
+ gap: 14px;
+ padding: 14px;
+ background: rgba(255,59,59,0.05);
+ border: 1px solid rgba(255,59,59,0.15);
+ border-radius: 10px;
+ font-size: 0.88rem;
+ line-height: 1.5;
+ color: #C0C8D8;
+}
+
+.warning-icon {
+ font-size: 1.1rem;
+ flex-shrink: 0;
+ margin-top: 1px;
+}
+
+/* ─── POLL ─── */
+#poll { background: none; }
+
+.poll-container {
+ max-width: 620px;
+ margin: 0 auto;
+ text-align: center;
+}
+
+.poll-container h2.section-title { text-align: center; }
+
+.poll-question {
+ font-size: 1.3rem;
+ font-weight: 600;
+ color: var(--white);
+ margin-bottom: 36px;
+ line-height: 1.5;
+}
+
+.poll-options {
+ display: flex;
+ flex-direction: column;
+ gap: 14px;
+ margin-bottom: 36px;
+}
+
+.poll-btn {
+ width: 100%;
+ padding: 18px 28px;
+ background: var(--card);
+ border: 2px solid var(--border);
+ border-radius: 14px;
+ color: var(--white);
+ font-family: var(--font-body);
+ font-size: 1rem;
+ font-weight: 600;
+ cursor: pointer;
+ transition: all 0.25s;
+ position: relative;
+ overflow: hidden;
+ text-align: left;
+ display: flex;
+ align-items: center;
+ gap: 16px;
+}
+
+.poll-btn::before {
+ content: '';
+ position: absolute;
+ left: 0; top: 0; bottom: 0;
+ width: var(--pct, 0%);
+ background: rgba(255,208,0,0.1);
+ transition: width 0.5s ease;
+ z-index: 0;
+}
+
+.poll-btn:hover { border-color: var(--yellow); }
+.poll-btn.voted { border-color: var(--yellow); }
+.poll-btn.voted-no { border-color: var(--teal); }
+.poll-btn.voted-no::before { background: rgba(0,212,200,0.1); }
+
+.poll-emoji { font-size: 1.4rem; z-index: 1; position: relative; flex-shrink: 0; }
+.poll-text { z-index: 1; position: relative; flex: 1; }
+.poll-pct {
+ font-family: var(--font-display);
+ font-size: 1.5rem;
+ color: var(--yellow);
+ z-index: 1;
+ position: relative;
+ opacity: 0;
+ transition: opacity 0.4s;
+ letter-spacing: 0.04em;
+}
+
+.poll-btn.voted .poll-pct,
+.poll-btn.voted-no .poll-pct { opacity: 1; }
+.poll-btn.voted-no .poll-pct { color: var(--teal); }
+
+.poll-result-msg {
+ font-size: 0.9rem;
+ color: var(--muted);
+ font-style: italic;
+ min-height: 24px;
+ transition: all 0.3s;
+}
+
+.poll-total {
+ margin-top: 16px;
+ font-family: var(--font-mono);
+ font-size: 0.75rem;
+ color: var(--muted);
+ letter-spacing: 0.08em;
+}
+
+/* ─── SOLUTION ─── */
+#solution { background: none; }
+
+.solution-grid {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+ gap: 20px;
+}
+
+.solution-card {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: 20px;
+ padding: 32px;
+ transition: all 0.3s;
+ position: relative;
+ overflow: hidden;
+}
+
+.solution-card.featured {
+ grid-column: 1 / -1;
+ background: linear-gradient(135deg, rgba(255,208,0,0.12), rgba(255,208,0,0.04));
+ border-color: rgba(255,208,0,0.3);
+ display: flex;
+ align-items: center;
+ gap: 40px;
+}
+
+.solution-card:hover { transform: translateY(-4px); border-color: rgba(255,208,0,0.25); }
+
+.solution-num {
+ font-family: var(--font-display);
+ font-size: 5rem;
+ color: rgba(255,208,0,0.12);
+ line-height: 1;
+ position: absolute;
+ top: 16px;
+ right: 24px;
+ letter-spacing: 0.02em;
+ pointer-events: none;
+}
+
+.solution-icon { font-size: 2rem; margin-bottom: 16px; display: block; }
+.solution-card h3 {
+ font-family: var(--font-display);
+ font-size: 1.6rem;
+ letter-spacing: 0.04em;
+ margin-bottom: 10px;
+ color: var(--white);
+}
+
+.solution-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+.featured-text h3 { font-size: 2.2rem; color: var(--yellow); }
+.featured-text p { font-size: 1rem; color: #A0AAB8; max-width: 500px; }
+
+.featured-badge {
+ flex-shrink: 0;
+ width: 120px;
+ height: 120px;
+ border-radius: 50%;
+ background: rgba(255,208,0,0.1);
+ border: 2px solid rgba(255,208,0,0.3);
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ font-family: var(--font-display);
+ font-size: 0.75rem;
+ letter-spacing: 0.15em;
+ text-align: center;
+ color: var(--yellow);
+ animation: rotateBadge 12s linear infinite;
+}
+
+@keyframes rotateBadge { to { transform: rotate(360deg); } }
+
+/* ─── FOOTER CTA ─── */
+.footer-cta {
+ position: relative;
+ background: var(--yellow);
+ overflow: hidden;
+ padding: 100px 48px;
+ text-align: center;
+ z-index: 1;
+}
+
+.footer-cta::before {
+ content: 'THINK';
+ position: absolute;
+ top: 50%;
+ left: 50%;
+ transform: translate(-50%, -50%);
+ font-family: var(--font-display);
+ font-size: clamp(120px, 25vw, 280px);
+ color: rgba(0,0,0,0.06);
+ white-space: nowrap;
+ pointer-events: none;
+ line-height: 1;
+}
+
+.footer-cta h2 {
+ font-family: var(--font-display);
+ font-size: clamp(3rem, 7vw, 6rem);
+ color: var(--black);
+ letter-spacing: 0.04em;
+ line-height: 0.95;
+ margin-bottom: 20px;
+ position: relative;
+}
+
+.footer-cta p {
+ font-size: 1.1rem;
+ color: rgba(0,0,0,0.6);
+ max-width: 480px;
+ margin: 0 auto 36px;
+ line-height: 1.6;
+ position: relative;
+}
+
+.btn-dark {
+ display: inline-flex;
+ align-items: center;
+ gap: 10px;
+ background: var(--black);
+ color: var(--yellow);
+ font-weight: 700;
+ font-size: 1rem;
+ padding: 16px 32px;
+ border-radius: 12px;
+ text-decoration: none;
+ transition: all 0.2s;
+ position: relative;
+}
+
+.btn-dark:hover {
+ background: var(--offblack);
+ transform: translateY(-2px);
+ box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+footer.main-footer {
+ background: var(--offblack);
+ border-top: 1px solid var(--border);
+ padding: 32px 48px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+}
+
+.footer-left {
+ font-family: var(--font-mono);
+ font-size: 0.78rem;
+ color: var(--muted);
+ letter-spacing: 0.06em;
+}
+
+.footer-right { display: flex; gap: 8px; align-items: center; }
+
+.footer-tag {
+ background: rgba(255,208,0,0.08);
+ border: 1px solid rgba(255,208,0,0.15);
+ color: var(--yellow);
+ font-family: var(--font-mono);
+ font-size: 0.7rem;
+ padding: 5px 12px;
+ border-radius: 20px;
+ letter-spacing: 0.08em;
+}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal { opacity:0; transform:translateY(32px); transition:all 0.65s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+ nav { padding: 0 20px; }
+ .nav-links { display: none; }
+ #hero { padding: 60px 20px; }
+ .stat-strip { position: static; width: 100%; margin-top: 48px; grid-template-columns: repeat(3,1fr); }
+ .section { padding: 60px 20px; }
+ .problem-layout, .checklist-layout { grid-template-columns: 1fr; }
+ .facts-grid { grid-template-columns: 1fr; }
+ .solution-grid { grid-template-columns: 1fr; }
+ .solution-card.featured { flex-direction: column; gap: 24px; }
+ .footer-cta { padding: 60px 20px; }
+ footer.main-footer { flex-direction: column; gap: 20px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+ <div class="ticker-inner">
+ ⚠ THINK BEFORE YOU CLICK &nbsp;&nbsp;•&nbsp;&nbsp; KIDS SEE THOUSANDS OF ADS ONLINE EVERY WEEK &nbsp;&nbsp;•&nbsp;&nbsp; IS IT AN AD? STOP AND THINK &nbsp;&nbsp;•&nbsp;&nbsp; DON'T BUY FROM RANDOM ADS &nbsp;&nbsp;•&nbsp;&nbsp; CHECK REVIEWS. ASK YOUR PARENTS. &nbsp;&nbsp;•&nbsp;&nbsp; THINK BEFORE YOU CLICK &nbsp;&nbsp;•&nbsp;&nbsp; ⚠ THINK BEFORE YOU CLICK &nbsp;&nbsp;•&nbsp;&nbsp; KIDS SEE THOUSANDS OF ADS ONLINE EVERY WEEK &nbsp;&nbsp;•&nbsp;&nbsp; IS IT AN AD? STOP AND THINK &nbsp;&nbsp;•&nbsp;&nbsp; DON'T BUY FROM RANDOM ADS &nbsp;&nbsp;•&nbsp;&nbsp; CHECK REVIEWS. ASK YOUR PARENTS. &nbsp;&nbsp;•&nbsp;&nbsp; THINK BEFORE YOU CLICK &nbsp;&nbsp;•&nbsp;&nbsp;
+ </div>
+</div>
+
+<!-- NAV -->
+<nav>
+ <a href="#hero" class="nav-brand">
+ <div class="nav-logo-mark">🖱️</div>
+ <span class="nav-brand-name">GAVS CAMPAIGN</span>
+ </a>
+ <ul class="nav-links">
+ <li><a href="#problem">The Problem</a></li>
+ <li><a href="#facts">Facts</a></li>
+ <li><a href="#spot">Spot An Ad</a></li>
+ <li><a href="#poll">Take The Poll</a></li>
+ <li><a href="#solution">What To Do</a></li>
+ </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+ <div class="hero-bg-text">THINK</div>
+
+ <div class="hero-eyebrow">A GAVS School Project — Children & Online Advertising</div>
+ <h1 class="hero-title">
+ <span class="outline">Think</span><br>
+ Before You<br>
+ <em>Click.</em>
+ </h1>
+ <p class="hero-sub">
+ Kids see hundreds of ads every week on YouTube, games, and social media — but most of them are designed to make you want things fast. Let's change that.
+ </p>
+ <div class="hero-cta-row">
+ <a href="#problem" class="btn-primary">Learn More ↓</a>
+ <a href="#poll" class="btn-outline">Take The Poll</a>
+ </div>
+
+ <div class="scroll-hint">
+ <div class="scroll-dot"></div>
+ Scroll to explore
+ </div>
+
+ <div class="stat-strip">
+ <div class="stat-item">
+ <div class="stat-number" style="color:var(--yellow)">100s</div>
+ <div class="stat-label">Ads / week</div>
+ </div>
+ <div class="stat-item">
+ <div class="stat-number" style="color:var(--red)">50%</div>
+ <div class="stat-label">Can't spot them</div>
+ </div>
+ <div class="stat-item">
+ <div class="stat-number" style="color:var(--teal)">∞</div>
+ <div class="stat-label">Influencers</div>
+ </div>
+ </div>
+</section>
+
+<!-- PROBLEM -->
+<div class="section reveal" id="problem">
+ <div class="section-label"><span>01</span> — THE PROBLEM</div>
+ <h2 class="section-title">Ads are <span class="accent">everywhere.</span><br>Are you ready?</h2>
+
+ <div class="problem-layout">
+ <div class="problem-visual">
+ <div class="screen-mockup">
+ <div class="screen-bar">
+ <div class="screen-dot" style="background:#FF5F57"></div>
+ <div class="screen-dot" style="background:#FEBC2E"></div>
+ <div class="screen-dot" style="background:#28C840"></div>
+ </div>
+ <div class="screen-content">
+ <div class="fake-ad">
+ <span class="fake-ad-icon">🎮</span>
+ <div class="fake-ad-title">LIMITED OFFER!</div>
+ <div class="fake-ad-sub">Buy now before it's gone!</div>
+ </div>
+ <div class="fake-ad">
+ <span class="fake-ad-icon">👟</span>
+ <div class="fake-ad-title">INFLUENCER PICK</div>
+ <div class="fake-ad-sub">Everyone has these...</div>
+ </div>
+ <div class="fake-ad">
+ <span class="fake-ad-icon">⭐</span>
+ <div class="fake-ad-title">ONLY 3 LEFT!</div>
+ <div class="fake-ad-sub">Don't miss out...</div>
+ </div>
+ <div class="fake-ad">
+ <span class="fake-ad-icon">🎁</span>
+ <div class="fake-ad-title">FREE WITH ORDER</div>
+ <div class="fake-ad-sub">Click here to claim!</div>
+ </div>
+ </div>
+ <div class="ad-overlay"></div>
+ </div>
+ </div>
+
+ <div class="problem-points">
+ <div class="problem-point">
+ <div class="pp-icon">🧠</div>
+ <div>
+ <div class="pp-title">They target your emotions</div>
+ <div class="pp-desc">Ads use bright colours, urgency ("limited time!") and famous people to make you want to buy without thinking.</div>
+ </div>
+ </div>
+ <div class="problem-point">
+ <div class="pp-icon">🎭</div>
+ <div>
+ <div class="pp-title">Products look better than they are</div>
+ <div class="pp-desc">In ads, things always look perfect. In real life, they might be completely different from what you expected.</div>
+ </div>
+ </div>
+ <div class="problem-point">
+ <div class="pp-icon">📱</div>
+ <div>
+ <div class="pp-title">Influencers are paid to promote</div>
+ <div class="pp-desc">When your favourite YouTuber recommends something, they are often paid to say it — it's still an ad.</div>
+ </div>
+ </div>
+ <div class="problem-point">
+ <div class="pp-icon">⚡</div>
+ <div>
+ <div class="pp-title">Instant pressure to act</div>
+ <div class="pp-desc">"Buy now", "only 2 left" — these tricks rush you into clicking before you've had time to think.</div>
+ </div>
+ </div>
+ </div>
+ </div>
+</div>
+
+<!-- FACTS -->
+<div id="facts" style="position:relative;">
+ <div class="facts-bg"></div>
+ <div class="section reveal" style="padding-top:80px; padding-bottom:80px;">
+ <div class="section-label"><span>02</span> — BY THE NUMBERS</div>
+ <h2 class="section-title">The <span class="accent">facts</span> speak<br>for themselves.</h2>
+ <div class="facts-grid">
+ <div class="fact-card">
+ <div class="fact-number">100s</div>
+ <div class="fact-text">Kids can see hundreds of online ads every single week — on YouTube, games, websites, and social media combined.</div>
+ <div class="fact-source">// Research on children & digital advertising</div>
+ </div>
+ <div class="fact-card">
+ <div class="fact-number">50%</div>
+ <div class="fact-text">Around half of young people cannot easily tell the difference between an ad and regular content — especially influencer posts.</div>
+ <div class="fact-source">// Media literacy studies</div>
+ </div>
+ <div class="fact-card">
+ <div class="fact-number">3 in 4</div>
+ <div class="fact-text">Three in four kids say they have wanted to buy something after seeing it advertised by an influencer or online personality.</div>
+ <div class="fact-source">// Children's advertising surveys</div>
+ </div>
+ </div>
+ </div>
+</div>
+
+<!-- SPOT AN AD -->
+<div class="section reveal" id="spot">
+ <div class="section-label"><span>03</span> — AD LITERACY</div>
+ <h2 class="section-title">How to <span class="accent">spot</span><br>an ad.</h2>
+
+ <div class="checklist-layout">
+ <div class="checklist">
+ <div class="check-item">
+ <div class="check-box">?</div>
+ Is someone telling you to buy something?
+ </div>
+ <div class="check-item">
+ <div class="check-box">?</div>
+ Is there a link to "buy", "shop" or "get yours"?
+ </div>
+ <div class="check-item">
+ <div class="check-box">?</div>
+ Does it seem too good to be true?
+ </div>
+ <div class="check-item">
+ <div class="check-box">?</div>
+ Does it say "gifted", "sponsored" or "ad"?
+ </div>
+ <div class="check-item">
+ <div class="check-box">?</div>
+ Is it creating urgency — "limited time", "only 3 left"?
+ </div>
+ <div class="check-item">
+ <div class="check-box">?</div>
+ Is a famous person or influencer promoting it?
+ </div>
+ </div>
+
+ <div class="spot-visual">
+ <h3>⚠ RED FLAGS</h3>
+ <div class="warning-list">
+ <div class="warning-item">
+ <span class="warning-icon">🚩</span>
+ "Everyone is buying this!" - social pressure tricks you into feeling left out if you don't buy.
+ </div>
+ <div class="warning-item">
+ <span class="warning-icon">🚩</span>
+ "This changed my life!" - dramatic claims designed to make a product feel more powerful than it is.
+ </div>
+ <div class="warning-item">
+ <span class="warning-icon">🚩</span>
+ A timer counting down - fake urgency to stop you from thinking carefully.
+ </div>
+ <div class="warning-item">
+ <span class="warning-icon">🚩</span>
+ "Swipe up to get it" - seamlessly blended into content so it feels organic, not like an ad.
+ </div>
+ </div>
+ </div>
+ </div>
+</div>
+
+<!-- POLL -->
+<div class="section reveal" id="poll" style="padding-top:60px; padding-bottom:60px;">
+ <div class="poll-container">
+ <div class="section-label" style="justify-content:center"><span>04</span> - YOUR VOICE</div>
+ <h2 class="section-title">Tell us<br><span class="accent">your story.</span></h2>
+ <p class="poll-question">Have you ever wanted to buy something after seeing it in an online ad or from an influencer?</p>
+ <div class="poll-options">
+ <button class="poll-btn" id="btnYes" onclick="castVote('yes')">
+ <span class="poll-emoji">🙋</span>
+ <span class="poll-text">Yes - ads have convinced me before</span>
+ <span class="poll-pct" id="yesDisplay">0%</span>
+ </button>
+ <button class="poll-btn" id="btnNo" onclick="castVote('no')">
+ <span class="poll-emoji">🤔</span>
+ <span class="poll-text">No - I always think it through first</span>
+ <span class="poll-pct" id="noDisplay">0%</span>
+ </button>
+ </div>
+ <div class="poll-result-msg" id="pollMsg"></div>
+ <div class="poll-total" id="pollTotal"></div>
+ </div>
+</div>
+
+<!-- SOLUTION -->
+<div class="section reveal" id="solution">
+ <div class="section-label"><span>05</span> — WHAT TO DO</div>
+ <h2 class="section-title">Here's your<br><span class="accent">action plan.</span></h2>
+
+ <div class="solution-grid">
+ <div class="solution-card featured">
+ <div class="featured-badge">RULE<br>NO. 1</div>
+ <div class="featured-text">
+ <span class="solution-icon">🛑</span>
+ <h3>Stop. Think. Then Click.</h3>
+ <p>The single most powerful thing you can do. Pause before you buy anything online. Take 24 hours. If you still want it tomorrow, it might genuinely be worth it.</p>
+ </div>
+ </div>
+ <div class="solution-card">
+ <div class="solution-num">2</div>
+ <span class="solution-icon">⚖️</span>
+ <h3>Weigh the pros & cons</h3>
+ <p>Write down the good and bad sides before spending money. Does the product actually solve a problem for you?</p>
+ </div>
+ <div class="solution-card">
+ <div class="solution-num">3</div>
+ <span class="solution-icon">🔎</span>
+ <h3>Read the reviews</h3>
+ <p>Check what real buyers say — not what's in the ad. Look for reviews from people who aren't being paid to promote it.</p>
+ </div>
+ <div class="solution-card">
+ <div class="solution-num">4</div>
+ <span class="solution-icon">👨‍👩‍👧</span>
+ <h3>Ask your parents</h3>
+ <p>Before buying anything online — especially from an ad you just saw — talk to a trusted adult first. They may spot things you missed.</p>
+ </div>
+ <div class="solution-card">
+ <div class="solution-num">5</div>
+ <span class="solution-icon">🧠</span>
+ <h3>Question everything</h3>
+ <p>Who made this ad? Why do they want me to feel this way? Understanding the tricks makes them powerless.</p>
+ </div>
+ </div>
+</div>
+
+<!-- FOOTER CTA -->
+<div class="footer-cta">
+ <h2>Think first.<br>Then click.</h2>
+ <p>Share this campaign with your friends and help spread the message about online advertising and kids.</p>
+ <a href="#hero" class="btn-dark">Back to the top ↑</a>
+</div>
+
+<footer class="main-footer">
+ <div class="footer-left">© 2026 THE GAVS CAMPAIGN — SCHOOL PROJECT — CHILDREN & ADVERTISING</div>
+ <div class="footer-right">
+ <div class="footer-tag">GAVS PROJECT</div>
+ <div class="footer-tag">MEDIA LITERACY</div>
+ <div class="footer-tag">KIDS ONLINE</div>
+ </div>
+</footer>
+
+<script>
+let yesVotes = 0;
+let noVotes = 0;
+let voted = false;
+
+function castVote(answer) {
+ if (voted) return;
+ voted = true;
+
+ if (answer === 'yes') yesVotes++;
+ else noVotes++;
+
+ const total = yesVotes + noVotes;
+ const yesPct = Math.round((yesVotes / total) * 100);
+ const noPct = 100 - yesPct;
+
+ document.getElementById('yesDisplay').textContent = yesPct + '%';
+ document.getElementById('noDisplay').textContent = noPct + '%';
+
+ document.getElementById('btnYes').style.setProperty('--pct', yesPct + '%');
+ document.getElementById('btnNo').style.setProperty('--pct', noPct + '%');
+
+ if (answer === 'yes') {
+ document.getElementById('btnYes').classList.add('voted');
+ document.getElementById('btnNo').classList.add('voted-no');
+ document.getElementById('pollMsg').textContent = "You're not alone — ads are designed to be persuasive! Now you know the tricks. 💡";
+ } else {
+ document.getElementById('btnNo').classList.add('voted');
+ document.getElementById('btnYes').classList.add('voted-no');
+ document.getElementById('pollMsg').textContent = "Smart thinking! Keep questioning what you see online. 🧠";
+ }
+
+ document.getElementById('pollTotal').textContent = `${total} vote${total !== 1 ? 's' : ''} cast`;
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+ entries.forEach(e => {
+ if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+ });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Checklist hover → tick
+document.querySelectorAll('.check-item').forEach(item => {
+ item.addEventListener('mouseenter', () => {
+ item.querySelector('.check-box').textContent = '✓';
+ });
+ item.addEventListener('mouseleave', () => {
+ item.querySelector('.check-box').textContent = '?';
+ });
+});
+</script>
+
+</body>
+</html>
